@@ -17,6 +17,7 @@ This is our final project wiki page for ECE4180, Fall 2020.
 11. Jumper wires
 
 ## Schematic:
+![image](https://user-images.githubusercontent.com/33188523/100802992-5b346b00-33f8-11eb-984f-a6c4da17d1ab.png)
 
 ## Source Code:
 
