@@ -46,10 +46,121 @@ The external library __VL53L0X Python interface on Raspberry Pi__ by __cassou__ 
 
 This schematic shows the wiring connections between the pi and all peripherals. It also details the exact pins that were used on the Raspberry Pi.
 
-## Source Code:
+## Source Code Walkthrough:
 
-See here: [Source Code](https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter/blob/main/gui.py)
+This section will step through most of the source code in the main Python file, gui.py. 
+
+For a full view of the source code, see its repo page [here](https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter/blob/main/gui.py)
+
+The import statements for each library are listed below. Most of these are self-explanatory are are used for interacting with external hardware. A couple exceptions are as follows: 
+ - tkinter, an API for GUI's in Python
+ - VL53L0X, the Python file which exposes C functions buried in this library's folders
+```Python
+import tkinter as tk
+import picamera
+import time
+import math
+import RPi.GPIO as GPIO
+import pigpio
+import threading
+from time import sleep
+from VL53L0X_rasp_python.python import VL53L0X
+```
+
+Next is the setup and variable initialization.
+When declaring GPIO pins, note that the solenoid's pin number 15 corresponds to the physical pin number on the Pi's hardware interface (counting in order from 1-40), where the servos' numbers (12, 19) correspond to actual the GPIO pin, listed out of order. This is confusing to write about, but see the diagram at this page to learn the difference between the numbering: https://www.raspberrypi.org/documentation/usage/gpio/
+
+```Python
+camera = picamera.PiCamera()
+top = tk.Tk()
+pwmPinV = 12
+pwmPinH = 19
+solenoid = 15
+GPIO.setmode(GPIO.BOARD)
+GPIO.setup(solenoid, GPIO.OUT)
+pi = pigpio.pi()
+```
+
+A Mutex lock is initialized with the LIDAR sensor, since it will be used both in the aim button's callback function and in a separate thread that periodically updates the GUI. 
+```Python
+tofMutex = threading.Lock()
+tof = VL53L0X.VL53L0X()
+tof.start_ranging(VL53L0X.VL53L0X_BETTER_ACCURACY_MODE)
+```
+
+To determine the optimal launch angle for any distance, we took a series of measurements spanning the whole range of the cannon (~75 cm) to find the optimal launch angle at each difference. This data and a rough graph and trending curve can be seen here:
 ![129631702_835318287261823_9081453109402454082_n](https://user-images.githubusercontent.com/33188523/101092289-6f5aa280-3587-11eb-9b47-a5a3f0d795c7.png)
+The aim function will interpolate a proper angle for any distance between these data points. The index variables DIST and ANGLE are used to 2D array navigation more clear. 
+(Note: the maximum measurement from the TOF sensor is around 810 cm, so the last mapping of 1000 cm and 75 degrees takes into account any measurement that is out of range.)
+```Python
+aim_mapping = [[0,   143],
+               [6.3,  140],
+               [18,   135],
+               [21.2, 130],
+               [34.4, 125],
+               [44,   120],
+               [54,   110],
+               [60,   100],
+               [65,    90],
+               [70,    80],
+               [1000,  75]]
+DIST = 0
+ANGLE = 1
+```
+
+Jumping over the function definitions for the time being, the next logical step in this program is initializing the GUI from Tkinter. The following code will create a new window (_top_) and add four buttons and three selector scroll bars.
+```Python
+top.resizable(width=False, height=False)
+top.geometry("600x300")
+
+buttonframe = tk.Frame(top, width=500, height=500)
+buttonframe.grid(row=3, column=6, sticky="nesw")
+
+text = tk.StringVar()
+text.set("Distance: ")
+label = tk.Label(buttonframe, textvariable=text).grid(row=1, column=1, columnspan=4)
+
+tk.Button(buttonframe, text="Start Camera", command=start_camera).grid(row=3, column=1)
+tk.Button(buttonframe, text = "Aim", command=aim).grid(row=3, column=2)
+tk.Button(buttonframe, text="Fire!", command=fire).grid(row=3, column=3)
+tk.Button(buttonframe, text="Exit", command=exit).grid(row=3, column=4)
+
+tk.Scale(buttonframe, from_=-60, to=60, orient=tk.HORIZONTAL, label = "Horizontal", command=horizontal_control, length=200).grid(row=2, column=1, columnspan=4)
+tk.Scale(buttonframe, from_=145, to=-45, orient=tk.VERTICAL, label = "Vertical", command=vertical_control, length=280).grid(row=1, column=5, rowspan=3)
+tk.Scale(buttonframe, from_=99, to=0, orient=tk.VERTICAL, label = "Zoom", command=zoom, length=280).grid(row=1,column=6, rowspan=3)
+
+buttonframe.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
+```
+
+Now let's go through what each of those buttons and control bars do! All of these functions are called upon interacting with the GUI.
+
+These first functions _start\_camera_ and _zoom_ control the Pi camera. 
+```Python
+def start_camera():
+    camera.preview_fullscreen=False
+    camera.preview_window=(90,100, 1280, 720)
+    camera.resolution=(1280,720)
+    camera.start_preview()
+
+def zoom(var):
+    x = (100 - float(var))/100
+    print(x)
+    camera.zoom = (0,0,x,x) # (x, y, width, height)
+```
+
+The user can manually control the servo using the horizontal and vertical selection bars with _horizontal\_control_ and _vertical\_control_, which both call _set\_angle_ to interact with the PWM pins.
+```Python
+def set_angle(angle, pwmPin):
+    pi.set_servo_pulsewidth(pwmPin, 1000 + ((angle/180) * 1000)) 
+    sleep(0.1)
+
+def horizontal_control(var):
+    set_angle(int(var) + 105, pwmPinH)
+
+def vertical_control(var):
+    set_angle(int(var) + 90, pwmPinV)
+```
+
 
 ## Photos:
 ![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
