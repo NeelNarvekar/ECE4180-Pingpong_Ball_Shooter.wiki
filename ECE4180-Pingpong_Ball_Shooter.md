@@ -1,5 +1,5 @@
 # Welcome to the ECE4180-Pingpong_Ball_Shooter wiki! 
-This is our final project wiki page for ECE4180, Fall 2020.
+Wiki page for the final project in Georgia Tech ECE4180: Embedded Systems Design, Fall 2020.
 
 **Team Members:** Neel Narvekar, Connor Truono, Tony Wineman
 
@@ -15,6 +15,12 @@ This is our final project wiki page for ECE4180, Fall 2020.
 9. 12V Power supply (1)
 10. Breadboard (1)
 11. Jumper wires
+
+## Project Description
+The goal of this project is to create a ping pong ball cannon that can automatically aim itself to hit any cup. Perfect for any college party!
+
+We accomplished this by putting our _Embedded Systems Design_ skills to good use, using a Raspberry Pi to control an array of peripheral hardware to accomplish this goal in a user-friendly fashion! In addition, we explored the use of CAD models and 3D printing and to create a proper barrel.
+
 
 ## Schematic:
 ![image](https://user-images.githubusercontent.com/33188523/100803389-165d0400-33f9-11eb-816a-8f5837144717.png)
