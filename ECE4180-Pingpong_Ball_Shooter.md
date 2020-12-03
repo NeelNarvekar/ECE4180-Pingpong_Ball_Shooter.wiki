@@ -30,6 +30,6 @@ We accomplished this by putting our _Embedded Systems Design_ skills to good use
 ## Photos:
 ![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
 
-Above is the setup of our ping pong ball shooter.
+Above is the setup of our ping pong ball shooter. All of the hardware is mounted to a wooden board for stability, and the power source is a power supply plugged into a wall outlet.
 
 ## Videos:
