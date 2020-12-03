@@ -32,4 +32,8 @@ We accomplished this by putting our _Embedded Systems Design_ skills to good use
 
 Above is the setup of our ping pong ball shooter. All of the hardware is mounted to a wooden board for stability, and the power source is a power supply plugged into a wall outlet.
 
+<img width="552" alt="Screen Shot 2020-12-03 at 11 24 29 AM" src="https://user-images.githubusercontent.com/33188523/101077788-4fb97f00-3573-11eb-845b-aa438487e598.png">
+
+3D printed barrel to stabilize the ping pong ball for consistent launches.
+
 ## Videos:
