@@ -25,6 +25,8 @@ We accomplished this by putting our _Embedded Systems Design_ skills to good use
 ## Schematic:
 ![129342160_435260504147839_5452285941601668298_n](https://user-images.githubusercontent.com/33188523/101075585-395df400-3570-11eb-94b6-33d03a1925bc.jpg)
 
+This schematic shows the wiring connections between the pi and all peripherals. It also details the exact pins that were used on the Raspberry Pi.
+
 ## Source Code:
 
 ## Photos:
