@@ -24,6 +24,23 @@ We accomplished this by putting our _Embedded Systems Design_ skills to good use
 All of our code was written in Python and can be found in this GitHub repo: https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter
 The external library __VL53L0X Python interface on Raspberry Pi__ by __cassou__ was used to interact with the LIDAR TOF sensor.
 
+## Setup
+
+1. Install required libraries
+- Tkinter: `sudo apt-get install python-tk`
+- Picamera: `sudo apt-get install python-picamera python3-picamera`
+- RPi.GPIO: `pip install RPi.GPIO`
+- Pigpio (should be preinstalled)
+
+2. Enable required interfaces
+- run `sudo raspi-config`
+- Under the interfaces section, enable I2C and the Camera
+
+3. Run the program
+- run `python3 gui.py`
+
+
+
 ## Schematic:
 ![129342160_435260504147839_5452285941601668298_n](https://user-images.githubusercontent.com/33188523/101075585-395df400-3570-11eb-94b6-33d03a1925bc.jpg)
 
