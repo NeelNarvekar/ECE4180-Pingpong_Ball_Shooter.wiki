@@ -57,5 +57,5 @@ From all of our research, it does not seem like there is a way to add text or im
 ### Target Detection and Selection for Automatic Horizontal Aiming
 If only we had time to learn and implement a computer vision algorithm. Oh well. This feature idea would involve the program analyzing the camera's feed to detect cups, expose an interface for the user to select their target cup, and automatically aim the horizontal servo to target that cup. 
 
-#3# 2D Aiming
+### 2D Aiming
 Our aiming function is currently limited to targets that are on a similar plane to the ball cannon. Future iterations could allow a second dimension of targeting and aiming in hitting targets at a higher and lower elevation. However, for our data-and-interpolation-based approach of finding the proper angles to hit targets at different distances, adding a second dimension of aiming added unnecessary tedium that would not have fit within time constraints.
