@@ -48,6 +48,8 @@ This schematic shows the wiring connections between the pi and all peripherals. 
 
 ## Source Code:
 
+See here: [Source Code](https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter/blob/main/gui.py)
+
 ## Photos:
 ![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
 
