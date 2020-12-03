@@ -52,7 +52,7 @@ This section will step through most of the source code in the main Python file, 
 
 For a full view of the source code, [see its repo page](https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter/blob/main/gui.py).
 
-# Imported Libraries
+### Imported Libraries
 Most of these are self-explanatory are are used for interacting with external hardware. A couple exceptions are as follows: 
  - tkinter, an API for GUI's in Python
  - VL53L0X, the Python file which exposes C functions buried in this library's folders
@@ -68,7 +68,7 @@ from time import sleep
 from VL53L0X_rasp_python.python import VL53L0X
 ```
 
-# Setup and variable initialization
+### Setup and variable initialization
 When declaring GPIO pins, note that the solenoid's pin number 15 corresponds to the physical pin number on the Pi's hardware interface (counting in order from 1-40), where the servos' numbers (12 and 19) correspond to actual the GPIO pin, listed out of order. This is confusing to write about, but see the diagram at this page to learn the difference between the numbering: https://www.raspberrypi.org/documentation/usage/gpio/
 
 ```Python
@@ -109,7 +109,7 @@ aim_mapping = [[0,   143],
                [1000,  75]]
 ```
 
-# Creating the GUI
+### Creating the GUI
 Jumping over the function definitions for the time being, the next logical step in this program is initializing the GUI from Tkinter. The following code will create a new window (_top_) and add four buttons and three selector scroll bars.
 ```Python
 top.resizable(width=False, height=False)
@@ -134,7 +134,7 @@ tk.Scale(buttonframe, from_=99, to=0, orient=tk.VERTICAL, label = "Zoom", comman
 buttonframe.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
 ```
 
-# GUI Function Definitions
+### GUI Function Definitions
 Now let's go through what each of those buttons and control bars do! All of these functions are called upon interacting with the GUI.
 
 These first functions _start\_camera_ and _zoom_ control the Pi camera. 
@@ -244,7 +244,7 @@ def exit():
     quit()
 ```
 
-# Start it up!
+### Start it up!
 The last bit of uncovered code calls the proper functions to get things started. _Main_ gets the distance thread running and sets the GUI in motion.  
 ```Python
 def main():
