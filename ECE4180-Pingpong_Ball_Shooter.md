@@ -23,10 +23,11 @@ We accomplished this by putting our _Embedded Systems Design_ skills to good use
 
 
 ## Schematic:
-![image](https://user-images.githubusercontent.com/33188523/100803389-165d0400-33f9-11eb-816a-8f5837144717.png)
+![129342160_435260504147839_5452285941601668298_n](https://user-images.githubusercontent.com/33188523/101075585-395df400-3570-11eb-94b6-33d03a1925bc.jpg)
 
 ## Source Code:
 
 ## Photos:
+![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
 
 ## Videos:
