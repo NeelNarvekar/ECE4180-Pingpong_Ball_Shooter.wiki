@@ -50,9 +50,10 @@ This schematic shows the wiring connections between the pi and all peripherals. 
 
 This section will step through most of the source code in the main Python file, gui.py. 
 
-For a full view of the source code, see its repo page [here](https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter/blob/main/gui.py)
+For a full view of the source code, [see its repo page](https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter/blob/main/gui.py).
 
-The import statements for each library are listed below. Most of these are self-explanatory are are used for interacting with external hardware. A couple exceptions are as follows: 
+# Imported Libraries
+Most of these are self-explanatory are are used for interacting with external hardware. A couple exceptions are as follows: 
  - tkinter, an API for GUI's in Python
  - VL53L0X, the Python file which exposes C functions buried in this library's folders
 ```Python
@@ -67,8 +68,8 @@ from time import sleep
 from VL53L0X_rasp_python.python import VL53L0X
 ```
 
-Next is the setup and variable initialization.
-When declaring GPIO pins, note that the solenoid's pin number 15 corresponds to the physical pin number on the Pi's hardware interface (counting in order from 1-40), where the servos' numbers (12, 19) correspond to actual the GPIO pin, listed out of order. This is confusing to write about, but see the diagram at this page to learn the difference between the numbering: https://www.raspberrypi.org/documentation/usage/gpio/
+# Setup and variable initialization
+When declaring GPIO pins, note that the solenoid's pin number 15 corresponds to the physical pin number on the Pi's hardware interface (counting in order from 1-40), where the servos' numbers (12 and 19) correspond to actual the GPIO pin, listed out of order. This is confusing to write about, but see the diagram at this page to learn the difference between the numbering: https://www.raspberrypi.org/documentation/usage/gpio/
 
 ```Python
 camera = picamera.PiCamera()
@@ -90,9 +91,11 @@ tof.start_ranging(VL53L0X.VL53L0X_BETTER_ACCURACY_MODE)
 
 To determine the optimal launch angle for any distance, we took a series of measurements spanning the whole range of the cannon (~75 cm) to find the optimal launch angle at each difference. This data and a rough graph and trending curve can be seen here:
 ![129631702_835318287261823_9081453109402454082_n](https://user-images.githubusercontent.com/33188523/101092289-6f5aa280-3587-11eb-9b47-a5a3f0d795c7.png)
-The aim function will interpolate a proper angle for any distance between these data points. The index variables DIST and ANGLE are used to 2D array navigation more clear. 
+The aim function will interpolate a proper angle for any distance between these data points. The index variables _DIST_ and _ANGLE_ are used to 2D array navigation more clear. 
 (Note: the maximum measurement from the TOF sensor is around 810 cm, so the last mapping of 1000 cm and 75 degrees takes into account any measurement that is out of range.)
 ```Python
+DIST = 0
+ANGLE = 1
 aim_mapping = [[0,   143],
                [6.3,  140],
                [18,   135],
@@ -104,10 +107,9 @@ aim_mapping = [[0,   143],
                [65,    90],
                [70,    80],
                [1000,  75]]
-DIST = 0
-ANGLE = 1
 ```
 
+# Creating the GUI
 Jumping over the function definitions for the time being, the next logical step in this program is initializing the GUI from Tkinter. The following code will create a new window (_top_) and add four buttons and three selector scroll bars.
 ```Python
 top.resizable(width=False, height=False)
@@ -132,6 +134,7 @@ tk.Scale(buttonframe, from_=99, to=0, orient=tk.VERTICAL, label = "Zoom", comman
 buttonframe.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
 ```
 
+# GUI Function Definitions
 Now let's go through what each of those buttons and control bars do! All of these functions are called upon interacting with the GUI.
 
 These first functions _start\_camera_ and _zoom_ control the Pi camera. 
@@ -161,6 +164,99 @@ def vertical_control(var):
     set_angle(int(var) + 90, pwmPinV)
 ```
 
+Enough setup. Let's hit some targets! 
+The aim function brings everything together. This assumes the user has horizontally aligned the cannon for the proper cup. It will set the vertical angle to 10 degrees to measure the distance to whatever target you have selected (measurement above camera-level allows the user to select any target, even behind an obstacle!). 
+After measuring the distance, it will calculate the proper launch angle using the data from the _aim\_mapping_ matrix using linear interpolation between data ponts. It then sets the servo's vertical position to that angle, and it's ready to fire.
+```Python
+def aim():
+    print("aiming")
+    # Lower the vertical servo to aim the lidar sensor, get distance, and calculate angle
+    vertical_control(10)
+    sleep(1) # wait for the servo to rotate down
+    # Get multiple distance measurements
+    tofMutex.acquire()
+    d1 = tof.get_distance()
+    tofMutex.release()
+    sleep(0.3)
+    tofMutex.acquire()
+    d2 = tof.get_distance()
+    tofMutex.release()
+    sleep(0.3)
+    tofMutex.acquire()
+    d3 = tof.get_distance()
+    tofMutex.release()
+    dist = (d1 + d2 + d3)/30
+    print("Distance: " + str(dist) + " cm")
+    # Map the distance to the proper angle
+    distLo = aim_mapping[0][DIST]
+    distHi = aim_mapping[1][DIST] 
+    angleLo = aim_mapping[0][ANGLE]
+    angleHi = aim_mapping[1][ANGLE]
+    # Find the two distances points around this distance
+    idxLo = 0
+    while (dist > distHi):
+        idxLo += 1
+        distLo = aim_mapping[idxLo][DIST]
+        distHi = aim_mapping[idxLo+1][DIST]
+    angleLo = aim_mapping[idxLo][ANGLE]
+    angleHi = aim_mapping[idxLo+1][ANGLE]
+    print("distLo = " + str(distLo) + ", distHi = " + str(distHi))
+    print("angleLo = " + str(angleLo) + ", angleHi = " + str(angleHi))
+    # Interpolate the angle between them
+    angle = angleHi - angleLo
+    angle = angle * (dist - distLo) / (distHi - distLo)
+    angle = math.ceil(angle + angleLo)
+    print("Angle: " + str(angle))
+    # Set the vertical position to the new angle
+    vertical_control(angle)
+```
+
+Now to fire the cannon! This simple functions sets the relay's GPIO pin high to close the switch on the 12V power supply for a short time to hit the ping pong ball, then releases it. 
+```Python
+def fire():
+    print("Firing")
+    GPIO.output(solenoid, True)
+    sleep(0.15)
+    GPIO.output(solenoid, False)
+```
+
+This _update\_distance_ function will read in the current distance from the LIDAR sensor from the VL53L0X and update the GUI's text once every second. Don't forget your mutex!
+```Python
+def update_distance(name):
+    while(1):
+        tofMutex.acquire()
+        distance = tof.get_distance()
+        tofMutex.release()
+        if (distance > 0):
+            text.set("Distance: " + str(distance/10) + "cm")
+        time.sleep(1)
+```
+
+Finally, the _exit_ function does exactly what you expect: closes down all the necessary processes and quits execution.
+```Python
+def exit():
+    top.destroy
+    camera.stop_preview()
+    camera.close()
+    pi.set_servo_pulsewidth(pwmPinV, 0)
+    pi.set_servo_pulsewidth(pwmPinH, 0)
+    GPIO.cleanup()
+    quit()
+```
+
+# Start it up!
+The last bit of uncovered code calls the proper functions to get things started. _Main_ gets the distance thread running and sets the GUI in motion.  
+```Python
+def main():
+    x = threading.Thread(target=update_distance, args=(1,))
+    x.start()
+    top.mainloop()
+
+if __name__ == "__main__":
+    main()
+```
+
+And that's how our software works!
 
 ## Photos:
 ![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
