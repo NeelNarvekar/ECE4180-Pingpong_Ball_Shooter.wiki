@@ -50,6 +50,15 @@ There were a couple of things we did with the hardware while we were setting up 
 
 This schematic shows the wiring connections between the pi and all peripherals. It also details the exact pins that were used on the Raspberry Pi.
 
+## Photos:
+![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
+
+Hardware setup of our ping pong ball shooter. All of the hardware is mounted to a wooden board for stability, and the Pi's power comes from a USB-C power connector.
+
+<img width="552" alt="Screen Shot 2020-12-03 at 11 24 29 AM" src="https://user-images.githubusercontent.com/33188523/101077788-4fb97f00-3573-11eb-845b-aa438487e598.png">
+
+3D printed barrel to stabilize the ping pong ball for consistent launches.
+
 ## Source Code Walkthrough:
 
 This section will step through most of the source code in the main Python file, gui.py. 
@@ -261,15 +270,6 @@ if __name__ == "__main__":
 ```
 
 And that's how our software works!
-
-## Photos:
-![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
-
-Hardware setup of our ping pong ball shooter. All of the hardware is mounted to a wooden board for stability, and the Pi's power comes from a USB-C power connector.
-
-<img width="552" alt="Screen Shot 2020-12-03 at 11 24 29 AM" src="https://user-images.githubusercontent.com/33188523/101077788-4fb97f00-3573-11eb-845b-aa438487e598.png">
-
-3D printed barrel to stabilize the ping pong ball for consistent launches.
 
 ## Videos:
 ### [Demo](https://www.youtube.com/watch?v=OaZST7tzSOE&feature=youtu.be&fbclid=IwAR1YTzGc3ulHCY9Nk1NFiXgEzEhbsBmEkhhNBPb2QPzUoJQ5R7T1DriIDhk)
