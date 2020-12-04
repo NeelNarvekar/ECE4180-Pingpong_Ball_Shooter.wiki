@@ -22,7 +22,7 @@ The goal of this project is to create a ping pong ball cannon that can automatic
 We accomplished this by putting our _Embedded Systems Design_ skills to good use, using a Raspberry Pi to control an array of peripheral hardware to accomplish this goal in a user-friendly fashion! In addition, we explored the use of CAD models and 3D printing and to create a proper barrel.
 
 All of our code was written in Python and can be found in this GitHub repo: https://github.com/NeelNarvekar/ECE4180-Pingpong_Ball_Shooter
-The external library __VL53L0X Python interface on Raspberry Pi__ by __cassou__ was used to interact with the LIDAR TOF sensor.
+The external library _VL53L0X Python interface on Raspberry Pi_ by _cassou_ was used to interact with the LIDAR TOF sensor.
 
 ## Setup
 
