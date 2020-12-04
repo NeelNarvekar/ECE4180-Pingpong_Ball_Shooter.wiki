@@ -110,6 +110,7 @@ The aim function will interpolate a proper angle for any distance between these 
 ```Python
 DIST = 0
 ANGLE = 1
+#              cm  degrees
 aim_mapping = [[0,   143],
                [6.3,  140],
                [18,   135],
