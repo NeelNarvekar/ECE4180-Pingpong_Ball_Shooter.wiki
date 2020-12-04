@@ -275,7 +275,7 @@ And that's how our software works!
 ### [Demo](https://www.youtube.com/watch?v=OaZST7tzSOE&feature=youtu.be&fbclid=IwAR1YTzGc3ulHCY9Nk1NFiXgEzEhbsBmEkhhNBPb2QPzUoJQ5R7T1DriIDhk)
 
 ## Future Improvements:
-There are many ways that this project could be improved for future iterations:
+There are various ways that this project could be improved for future iterations:
 
 ### Solenoid Cannon
 While our solenoid was the largest the lab could offer, it did not provide the power to achieve the desired ping pong ball range. The issue was not that it could not push the ping pong ball properly, of course. Those things are light! However, the speed at impact was the limiting factor on how fast the ping pong ball could be struck. A solenoid with higher force rating and a lighter core (Acceleration = Force / Mass) would be more useful for striking the ball at higher ranges.
