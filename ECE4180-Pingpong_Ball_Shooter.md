@@ -40,7 +40,7 @@ The external library __VL53L0X Python interface on Raspberry Pi__ by __cassou__ 
 - run `python3 gui.py`
 
 ## Hardware Setup
-There were a couple of things we did with the hardware to launch the ping pong ball consistently.
+There were a couple of things we did with the hardware while we were setting up our system.
 * We offset the ping pong ball in the barrel to ensure that the solenoid hit the ball at the very end of it's extension. This increased the range of our launcher.
 * We utilized a 3D printer to create the barrel for our ping pong ball shooter.
 * To get 2 degrees of freedom with our launcher we used the robotic arm kit which allows two servos to be mounted to each other. This was then secured to a wooden base for stability.
