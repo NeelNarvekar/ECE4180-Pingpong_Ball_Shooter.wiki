@@ -268,8 +268,9 @@ Hardware setup of our ping pong ball shooter. All of the hardware is mounted to 
 3D printed barrel to stabilize the ping pong ball for consistent launches.
 
 ## Videos:
-[Demo](https://www.youtube.com/watch?v=OaZST7tzSOE&feature=youtu.be&fbclid=IwAR1YTzGc3ulHCY9Nk1NFiXgEzEhbsBmEkhhNBPb2QPzUoJQ5R7T1DriIDhk)
+### [Demo](https://www.youtube.com/watch?v=OaZST7tzSOE&feature=youtu.be&fbclid=IwAR1YTzGc3ulHCY9Nk1NFiXgEzEhbsBmEkhhNBPb2QPzUoJQ5R7T1DriIDhk)
 
+## Future Improvements:
 There are many ways that this project could be improved for future iterations:
 
 ### Solenoid Cannon
