@@ -37,7 +37,8 @@ The external library _VL53L0X Python interface on Raspberry Pi_ by _cassou_ was 
 - Under the interfaces section, enable I2C and the Camera
 
 3. Run the program
-- run `python3 gui.py`
+- run `VL53L0X_rasp_python/python/python3 gui.py`
+- NOTE: The gui.py at the highest level directory is not linked with the library so it will not run. Gui.py must be run from the location listed above.
 
 ## Hardware Setup
 There were a couple of things we did with the hardware while we were setting up our system.
