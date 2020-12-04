@@ -52,6 +52,7 @@ This schematic shows the wiring connections between the pi and all peripherals. 
 
 ## Photos:
 ![129014430_439958903665409_4076589644453647088_n](https://user-images.githubusercontent.com/33188523/101075590-3b27b780-3570-11eb-9817-5c5d190d64f3.jpg)
+![128896108_661722777858298_1531081347986068901_n](https://user-images.githubusercontent.com/33188523/101106832-f9facc00-359e-11eb-9ff3-1a027ec10d83.jpg)
 
 Hardware setup of our ping pong ball shooter. All of the hardware is mounted to a wooden board for stability, and the Pi's power comes from a USB-C power connector.
 
